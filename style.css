@@ -1,0 +1,111 @@
+body {
+    background-color: #006400; /* Dark Green */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    user-select: none;
+}
+
+#game-container {
+    width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#top-row {
+    display: flex;
+    justify-content: space-between;
+    height: 140px;
+}
+
+#stock-container, #foundation-container {
+    display: flex;
+    gap: 20px;
+}
+
+.pile {
+    width: 80px;
+    height: 120px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tableau-column {
+    width: 80px;
+    min-height: 120px; /* Ensure drop target exists */
+    position: relative;
+}
+
+#tableau-container {
+    display: flex;
+    justify-content: space-between;
+    min-height: 400px;
+}
+
+/* Card Styles */
+.card {
+    width: 80px;
+    height: 120px;
+    background-color: white;
+    border-radius: 5px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px;
+    box-sizing: border-box;
+    cursor: grab;
+    font-size: 20px;
+}
+
+.card.red {
+    color: red;
+}
+
+.card.black {
+    color: black;
+}
+
+.card .top-left {
+    text-align: left;
+}
+
+.card .bottom-right {
+    text-align: right;
+    transform: rotate(180deg);
+}
+
+.card .center-suit {
+    font-size: 40px;
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.card.back {
+    background: repeating-linear-gradient(
+        45deg,
+        #606dbc,
+        #606dbc 10px,
+        #465298 10px,
+        #465298 20px
+    );
+    border: 2px solid white;
+}
+
+.card.back div {
+    display: none;
+}
+
+/* Overlapping in Tableau */
+.tableau-column .card {
+    position: absolute; /* They need to stack */
+}
